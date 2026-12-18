@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#E50914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pd Music" />
+  <link rel="apple-touch-icon" href="/logo.jpg" />
+  <link rel="icon" href="/logo.jpg" type="image/jpeg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>Pd Music — Made by PD Bhai</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="bg-obsidian">
+  <div id="ambientBg" class="ambient-bg"></div>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand-row">
+        <img src="/logo.jpg" alt="Pd Music" class="brand-logo" />
+        <div>
+          <div class="brand-title">Pd Music</div>
+          <div class="brand-sub">Made by PD Bhai ❤️❤️</div>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button class="nav-btn active" data-tab="home"><span class="ico">🏠</span><span data-i18n="nav_home">Home</span></button>
+        <button class="nav-btn" data-tab="search"><span class="ico">🔍</span><span data-i18n="nav_search">Search</span></button>
+        <button class="nav-btn" data-tab="library"><span class="ico">💿</span><span data-i18n="nav_library">Library</span></button>
+        <button class="nav-btn" data-tab="customize"><span class="ico">🎨</span><span data-i18n="nav_customize">Customize</span></button>
+      </nav>
+
+      <div class="side-footer">
+        <a href="https://t.me/krishna8602pd" target="_blank" rel="noopener" class="tg-pill">
+          <span>✈️ Support @krishna8602pd</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main View -->
+    <main class="main-area">
+      <!-- Top Mobile Header -->
+      <header class="mobile-header">
+        <div class="brand-row">
+          <img src="/logo.jpg" alt="Pd Music" class="brand-logo" />
+          <div>
+            <div class="brand-title">Pd Music</div>
+            <div class="brand-sub">Made by PD Bhai ❤️❤️</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="langToggleBtn" class="chip-btn" title="Switch Language">EN / हिं</button>
+          <button id="openCustomBtn" class="chip-btn accent" title="Customize">🎨</button>
+        </div>
+      </header>
+
+      <!-- HOME VIEW -->
+      <section id="tab-home" class="tab-view active">
+        <div class="hero-card" id="heroCard">
+          <div class="hero-content">
+            <span class="hero-badge">PD MUSIC WEB • 320KBPS</span>
+            <h1 id="heroTitle">Unlimited Music, Lyrics &amp; Downloads</h1>
+            <p id="heroSub">Ad-free Hi-Res Streaming, Synced Lyrics, Equalizer &amp; One-Tap MP3/M4A Downloads.</p>
+            <div class="hero-btns">
+              <button id="heroPlayBtn" class="btn-primary">▶ Play Trending</button>
+              <button id="heroShuffleBtn" class="btn-glass">🔀 Shuffle Mix</button>
+            </div>
+          </div>
+          <img id="heroArt" src="/logo.jpg" alt="Trending" class="hero-art" />
+        </div>
+
+        <div class="quick-chips" id="moodChips">
+          <button class="mood-chip active" data-q="">🔥 All Hits</button>
+          <button class="mood-chip" data-q="Arijit Singh Hindi">❤️ Romantic</button>
+          <button class="mood-chip" data-q="Punjabi Top Hits">⚡ Punjabi</button>
+          <button class="mood-chip" data-q="Bollywood Party Hits">🎧 Party</button>
+          <button class="mood-chip" data-q="Hindi Lofi">🌙 Lo-Fi</button>
+          <button class="mood-chip" data-q="Phonk Workout">💪 Phonk</button>
+          <button class="mood-chip" data-q="Bhakti Bhajan Hindi">🙏 Bhakti</button>
+        </div>
+
+        <div id="homeSections" class="sections-wrap">
+          <div class="loading-box">Loading music charts...</div>
+        </div>
+      </section>
+
+      <!-- SEARCH VIEW -->
+      <section id="tab-search" class="tab-view">
+        <div class="search-bar-wrap">
+          <input id="searchInput" type="search" placeholder="Search songs, artists, albums, playlists..." autocomplete="off" />
+          <button id="searchBtn" class="btn-primary">Search</button>
+        </div>
+        <div id="searchResults" class="sections-wrap">
+          <div class="empty-note">Type any song or artist name above to stream or download.</div>
+        </div>
+      </section>
+
+      <!-- LIBRARY VIEW -->
+      <section id="tab-library" class="tab-view">
+        <div class="lib-tabs">
+          <button class="lib-tab active" data-lib="liked">❤️ Liked (<span id="likedCount">0</span>)</button>
+          <button class="lib-tab" data-lib="downloads">⬇️ Downloads (<span id="dlCount">0</span>)</button>
+          <button class="lib-tab" data-lib="recent">🕒 Recent (<span id="recentCount">0</span>)</button>
+        </div>
+        <div id="libraryList" class="track-list"></div>
+      </section>
+
+      <!-- CUSTOMIZE / SETTINGS VIEW -->
+      <section id="tab-customize" class="tab-view">
+        <h2 class="section-heading" data-i18n="cust_title">Customize Pd Music</h2>
+
+        <div class="settings-grid">
+          <div class="setting-card">
+            <h3>🎨 Accent Theme Color</h3>
+            <div class="color-swatches" id="colorSwatches">
+              <button class="swatch active" data-color="#E50914" style="background:#E50914" title="PD Red"></button>
+              <button class="swatch" data-color="#00E5FF" style="background:#00E5FF" title="Neon Cyan"></button>
+              <button class="swatch" data-color="#10B981" style="background:#10B981" title="Emerald"></button>
+              <button class="swatch" data-color="#A855F7" style="background:#A855F7" title="Royal Violet"></button>
+              <button class="swatch" data-color="#F59E0B" style="background:#F59E0B" title="Amber Gold"></button>
+              <button class="swatch" data-color="#EC4899" style="background:#EC4899" title="Cyber Pink"></button>
+              <input id="customColorPicker" type="color" value="#E50914" title="Custom Color" />
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h3>🌌 Background Style</h3>
+            <div class="pill-group" id="bgStyleGroup">
+              <button class="opt-pill active" data-bg="obsidian">Obsidian Glass</button>
+              <button class="opt-pill" data-bg="amoled">Pure AMOLED Black</button>
+              <button class="opt-pill" data-bg="ambient">Dynamic Album Glow</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h3>💿 Player Artwork Style</h3>
+            <div class="pill-group" id="artStyleGroup">
+              <button class="opt-pill active" data-art="rounded">Rounded Card</button>
+              <button class="opt-pill" data-art="vinyl">Spinning Vinyl</button>
+              <button class="opt-pill" data-art="sharp">Sharp Poster</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h3>🔊 Audio Quality (Stream &amp; Download)</h3>
+            <div class="pill-group" id="qualityGroup">
+              <button class="opt-pill active" data-q="320">320 kbps Ultra</button>
+              <button class="opt-pill" data-q="160">160 kbps High</button>
+              <button class="opt-pill" data-q="96">96 kbps Saver</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h3>🎛️ Equalizer Preset</h3>
+            <div class="pill-group" id="eqGroup">
+              <button class="opt-pill active" data-eq="flat">Flat</button>
+              <button class="opt-pill" data-eq="bass">Bass Boost</button>
+              <button class="opt-pill" data-eq="vocal">Clear Vocal</button>
+              <button class="opt-pill" data-eq="club">Club</button>
+              <button class="opt-pill" data-eq="soft">Soft</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h3>⏱️ Sleep Timer &amp; Speed</h3>
+            <div class="pill-group" id="timerGroup">
+              <button class="opt-pill active" data-min="0">Off</button>
+              <button class="opt-pill" data-min="15">15 min</button>
+              <button class="opt-pill" data-min="30">30 min</button>
+              <button class="opt-pill" data-min="60">60 min</button>
+            </div>
+            <div class="pill-group" id="speedGroup" style="margin-top:10px;">
+              <button class="opt-pill" data-spd="0.85">0.85x</button>
+              <button class="opt-pill active" data-spd="1">1.0x</button>
+              <button class="opt-pill" data-spd="1.15">1.15x</button>
+              <button class="opt-pill" data-spd="1.3">1.3x</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h3>❤️ About &amp; Support</h3>
+            <p class="about-text"><strong>Pd Music Web</strong> — Exact web edition inspired by Echo/Pd Music.<br/>Made by <strong>PD Bhai ❤️❤️</strong></p>
+            <a href="https://t.me/krishna8602pd" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex;margin-top:8px;text-decoration:none;">Telegram: @krishna8602pd</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Persistent Mini Player -->
+  <div id="miniPlayer" class="mini-player hidden">
+    <div class="mini-left" id="openFullPlayerBtn">
+      <img id="miniArt" src="/logo.jpg" alt="Cover" class="mini-art" />
+      <div class="mini-meta">
+        <div id="miniTitle" class="mini-title">Not Playing</div>
+        <div id="miniArtist" class="mini-artist">Tap any song</div>
+      </div>
+    </div>
+    <div class="mini-controls">
+      <button id="miniLikeBtn" class="icon-btn" title="Like">🤍</button>
+      <button id="miniDlBtn" class="icon-btn" title="Download">⬇️</button>
+      <button id="miniPlayBtn" class="play-fab">▶</button>
+      <button id="miniNextBtn" class="icon-btn" title="Next">⏭</button>
+    </div>
+    <div class="mini-progress-bar"><div id="miniProgressFill"></div></div>
+  </div>
+
+  <!-- Mobile Bottom Bar -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-tab="home"><span>🏠</span><small data-i18n="nav_home">Home</small></button>
+    <button class="bnav-btn" data-tab="search"><span>🔍</span><small data-i18n="nav_search">Search</small></button>
+    <button class="bnav-btn" data-tab="library"><span>💿</span><small data-i18n="nav_library">Library</small></button>
+    <button class="bnav-btn" data-tab="customize"><span>🎨</span><small data-i18n="nav_customize">Theme</small></button>
+  </nav>
+
+  <!-- Full-Screen Now Playing Sheet -->
+  <div id="fullPlayer" class="full-player hidden">
+    <div class="fp-header">
+      <button id="closeFullPlayerBtn" class="icon-btn">⌄</button>
+      <div class="fp-header-center">
+        <span class="fp-label">NOW PLAYING</span>
+        <span id="fpQualityBadge" class="fp-quality">320 KBPS</span>
+      </div>
+      <button id="fpDlBtn" class="icon-btn" title="Download Track">⬇️</button>
+    </div>
+
+    <div class="fp-body">
+      <div class="fp-art-wrap" id="fpArtWrap">
+        <img id="fpArt" src="/logo.jpg" alt="Album Art" class="fp-art" />
+      </div>
+
+      <div class="fp-info-row">
+        <div>
+          <h2 id="fpTitle">Song Title</h2>
+          <p id="fpArtist">Artist Name</p>
+        </div>
+        <button id="fpLikeBtn" class="icon-btn big">🤍</button>
+      </div>
+
+      <div class="fp-seek-wrap">
+        <input id="fpSeek" type="range" min="0" max="100" value="0" />
+        <div class="fp-times">
+          <span id="fpCurTime">0:00</span>
+          <span id="fpDurTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="fp-controls">
+        <button id="fpShuffleBtn" class="icon-btn" title="Shuffle">🔀</button>
+        <button id="fpPrevBtn" class="icon-btn big" title="Previous">⏮</button>
+        <button id="fpPlayBtn" class="play-fab big">▶</button>
+        <button id="fpNextBtn" class="icon-btn big" title="Next">⏭</button>
+        <button id="fpRepeatBtn" class="icon-btn" title="Repeat">🔁</button>
+      </div>
+
+      <div class="fp-subtabs">
+        <button class="fp-subtab active" data-panel="lyrics">🎤 Synced Lyrics</button>
+        <button class="fp-subtab" data-panel="queue">📜 Up Next Queue</button>
+      </div>
+
+      <div id="fpLyricsBox" class="fp-panel active">
+        <div class="empty-note">Loading lyrics...</div>
+      </div>
+      <div id="fpQueueBox" class="fp-panel"></div>
+    </div>
+  </div>
+
+  <!-- Playlist / Album Modal -->
+  <div id="collectionModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="colTitle">Playlist</h3>
+        <button id="closeColBtn" class="icon-btn">✕</button>
+      </div>
+      <div id="colTracks" class="track-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <audio id="audioEl" crossorigin="anonymous" playsinline></audio>
+  <script src="/js/app.js"></script>
+</body>
+</html>
